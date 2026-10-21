@@ -153,6 +153,10 @@ pub struct Options {
     pub gc: Option<GcConfig>,
     /// What kind of crash the store stays consistent through.
     pub crash_consistency: CrashConsistency,
+    /// Cache size in bytes for the metadata redb database.
+    ///
+    /// `None` keeps the redb default (currently 1 GiB).
+    pub meta_cache_size: Option<usize>,
 }
 
 impl Options {
@@ -164,6 +168,7 @@ impl Options {
             batch: BatchOptions::default(),
             gc: None,
             crash_consistency: CrashConsistency::default(),
+            meta_cache_size: None,
         }
     }
 
